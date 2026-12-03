@@ -207,42 +207,9 @@ function generate() {
   updateEntropy();
 }
 
-/** Формат дати для Google Calendar: YYYYMMDDTHHMMSSZ. */
-function toGCalDate(d) {
-  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-}
-
-function generateGoogleCalendarLink() {
-  var start = new Date();
-  var end = new Date(start.getTime() + 60 * 60 * 1000);
-
-  var params = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: 'Час змінити пароль',
-    details: 'Нагадування про планову зміну пароля. Генератор паролів Держспецзв’язку: https://pass.cip.gov.ua',
-    location: 'Онлайн',
-    recur: 'RRULE:FREQ=DAILY;INTERVAL=30;COUNT=12'
-  });
-  // Скісну риску між датами лишаємо незакодованою — так її очікує Google Calendar.
-  return 'https://calendar.google.com/calendar/render?' + params.toString() +
-    '&dates=' + toGCalDate(start) + '/' + toGCalDate(end);
-}
-
-function showGoogleCalendarLink() {
-  var div = document.getElementById('calendar-link');
-  div.textContent = '';
-  var a = document.createElement('a');
-  a.href = generateGoogleCalendarLink();
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  a.textContent = 'Додати подію у календар';
-  div.appendChild(a);
-}
-
 document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('length').value = LIMITS.length.def;
   document.getElementById('generate-btn').addEventListener('click', generate);
-  document.getElementById('calendar-btn').addEventListener('click', showGoogleCalendarLink);
   ['uppercase', 'numbers', 'symbols', 'exclude-ambiguous', 'length'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', updateEntropy);
   });

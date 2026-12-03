@@ -128,20 +128,6 @@ button:hover {
     min-width: 40px;
 }
 
-#calendar-link {
-    margin: 1rem 0;
-    text-align: center;
-}
-
-#calendar-link a {
-    color: #3498db;
-    text-decoration: none;
-}
-
-#calendar-link a:hover {
-    text-decoration: underline;
-}
-
 @media (max-width: 768px) {
     .container {
         margin: 1rem;
